@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>夜革工坊 | SM道具定制店铺</title>
+  <style>
+    :root {
+      --ink: #171514;
+      --paper: #f4efe7;
+      --muted: #766d63;
+      --line: rgba(23, 21, 20, 0.15);
+      --wine: #7d2635;
+      --wine-dark: #511823;
+      --steel: #657078;
+      --charcoal: #252525;
+      --gold: #b08a4a;
+      --white: #fffdf9;
+      --shadow: 0 22px 70px rgba(23, 21, 20, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    body.locked {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    .age-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: var(--white);
+      background: rgba(18, 16, 15, 0.84);
+      backdrop-filter: blur(14px);
+    }
+
+    .age-gate.hidden {
+      display: none;
+    }
+
+    .age-panel {
+      width: min(520px, 100%);
+      padding: 34px;
+      background: #191615;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .age-panel h2 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 5vw, 44px);
+      letter-spacing: 0;
+      line-height: 1.1;
+    }
+
+    .age-panel p {
+      margin: 0 0 24px;
+      color: rgba(255, 253, 249, 0.78);
+    }
+
+    .age-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 70px;
+      padding: 0 clamp(18px, 5vw, 64px);
+      background: rgba(244, 239, 231, 0.88);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      color: var(--paper);
+      background: var(--ink);
+      border-radius: 50%;
+      font-size: 18px;
+    }
+
+    .nav {
+      display: flex;
+      gap: clamp(14px, 2.6vw, 30px);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav a:hover {
+      color: var(--wine);
+    }
+
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 70px);
+      display: grid;
+      align-items: end;
+      isolation: isolate;
+      overflow: hidden;
+      color: var(--white);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background: url("assets/hero-workshop.png") center / cover no-repeat;
+      transform: scale(1.02);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(90deg, rgba(18, 16, 15, 0.88) 0%, rgba(18, 16, 15, 0.62) 42%, rgba(18, 16, 15, 0.18) 100%),
+        linear-gradient(0deg, rgba(18, 16, 15, 0.78) 0%, rgba(18, 16, 15, 0) 44%);
+    }
+
+    .hero-inner {
+      width: min(1180px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 82px 0 68px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: rgba(255, 253, 249, 0.78);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    h1 {
+      max-width: 720px;
+      margin: 0;
+      font-size: clamp(46px, 8vw, 94px);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 610px;
+      margin: 24px 0 32px;
+      color: rgba(255, 253, 249, 0.82);
+      font-size: clamp(16px, 2vw, 19px);
+    }
+
+    .hero-actions,
+    .form-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 20px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: var(--white);
+      background: var(--wine);
+    }
+
+    .btn-primary:hover {
+      background: var(--wine-dark);
+    }
+
+    .btn-ghost {
+      color: currentColor;
+      border-color: rgba(255, 255, 255, 0.36);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-dark {
+      color: var(--white);
+      background: var(--ink);
+    }
+
+    .btn-line {
+      border-color: var(--line);
+      background: transparent;
+    }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .trust-item {
+      min-height: 112px;
+      padding: 24px clamp(18px, 4vw, 44px);
+      background: var(--paper);
+    }
+
+    .trust-item strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 18px;
+    }
+
+    .trust-item span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    section {
+      padding: clamp(58px, 9vw, 112px) clamp(18px, 5vw, 64px);
+    }
+
+    .section-head {
+      width: min(1180px, 100%);
+      margin: 0 auto 34px;
+      display: flex;
+      justify-content: space-between;
+      gap: 28px;
+      align-items: end;
+    }
+
+    .section-head h2 {
+      max-width: 650px;
+      margin: 0;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      max-width: 430px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .product-grid {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .product-card {
+      min-height: 430px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 26px;
+      overflow: hidden;
+      color: var(--white);
+      border-radius: 8px;
+      background: var(--charcoal);
+      position: relative;
+    }
+
+    .product-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.34;
+      background:
+        radial-gradient(circle at 78% 18%, rgba(176, 138, 74, 0.55), transparent 28%),
+        linear-gradient(135deg, rgba(125, 38, 53, 0.72), transparent 54%);
+    }
+
+    .product-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .product-media {
+      position: relative;
+      z-index: 1;
+      height: 196px;
+      margin: -26px -26px 22px;
+      overflow: hidden;
+      background: #181615;
+      border-radius: 8px 8px 0 0;
+      isolation: isolate;
+    }
+
+    .product-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(18, 16, 15, 0.08), rgba(18, 16, 15, 0.18)),
+        linear-gradient(0deg, rgba(18, 16, 15, 0.6) 0%, transparent 42%);
+    }
+
+    .product-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.75s ease;
+    }
+
+    .product-slide.active {
+      opacity: 1;
+    }
+
+    .product-slide img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .carousel-dots {
+      position: absolute;
+      left: 18px;
+      bottom: 15px;
+      z-index: 3;
+      display: flex;
+      gap: 7px;
+    }
+
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 253, 249, 0.42);
+      cursor: pointer;
+    }
+
+    .carousel-dot.active {
+      background: var(--gold);
+    }
+
+    .product-card:nth-child(2)::before {
+      background:
+        radial-gradient(circle at 72% 22%, rgba(101, 112, 120, 0.62), transparent 30%),
+        linear-gradient(135deg, rgba(50, 48, 44, 0.92), transparent 60%);
+    }
+
+    .product-card:nth-child(3)::before {
+      background:
+        radial-gradient(circle at 74% 20%, rgba(125, 38, 53, 0.6), transparent 29%),
+        linear-gradient(135deg, rgba(29, 31, 31, 0.94), transparent 55%);
+    }
+
+    .product-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 5px 10px;
+      color: rgba(255, 253, 249, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    .product-card h3 {
+      margin: 0;
+      font-size: clamp(25px, 3vw, 34px);
+      line-height: 1.08;
+    }
+
+    .product-card p {
+      margin: 14px 0 22px;
+      color: rgba(255, 253, 249, 0.76);
+    }
+
+    .spec-list {
+      display: grid;
+      gap: 8px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+      color: rgba(255, 253, 249, 0.86);
+      font-size: 14px;
+    }
+
+    .customizer {
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .customizer-wrap {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: clamp(28px, 5vw, 62px);
+      align-items: start;
+    }
+
+    .quote-panel {
+      position: sticky;
+      top: 92px;
+      padding: 30px;
+      color: var(--white);
+      background: var(--ink);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .quote-panel h2 {
+      margin: 0 0 12px;
+      font-size: clamp(31px, 4vw, 48px);
+      line-height: 1.08;
+    }
+
+    .quote-panel p {
+      color: rgba(255, 253, 249, 0.74);
+    }
+
+    .price {
+      margin: 30px 0 8px;
+      font-size: clamp(40px, 7vw, 70px);
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .ai-preview {
+      margin-top: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      background: #211e1c;
+    }
+
+    .ai-preview-frame {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #141211;
+    }
+
+    .ai-preview-frame img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .ai-status {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      max-width: calc(100% - 28px);
+      padding: 8px 10px;
+      color: rgba(255, 253, 249, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 4px;
+      background: rgba(18, 16, 15, 0.72);
+      backdrop-filter: blur(10px);
+      font-size: 12px;
+    }
+
+    .ai-preview-body {
+      display: grid;
+      gap: 12px;
+      padding: 16px;
+    }
+
+    .ai-preview-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      color: rgba(255, 253, 249, 0.9);
+      font-weight: 800;
+    }
+
+    .ai-prompt {
+      min-height: 58px;
+      margin: 0;
+      color: rgba(255, 253, 249, 0.66);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .ai-generate {
+      min-height: 34px;
+      padding: 6px 10px;
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .ai-generate:hover {
+      border-color: rgba(255, 255, 255, 0.42);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .option-group {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .option-group:first-child {
+      padding-top: 0;
+    }
+
+    .option-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+
+    .chips {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      min-height: 42px;
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--white);
+      cursor: pointer;
+    }
+
+    .chip.active {
+      color: var(--white);
+      border-color: var(--ink);
+      background: var(--ink);
+    }
+
+    .swatches {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      width: 42px;
+      height: 42px;
+      border: 3px solid var(--white);
+      outline: 1px solid var(--line);
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 0 0 0 var(--ink);
+    }
+
+    .swatch.active {
+      box-shadow: 0 0 0 3px var(--ink);
+    }
+
+    .slider-row {
+      display: grid;
+      grid-template-columns: 1fr 82px;
+      gap: 18px;
+      align-items: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--wine);
+    }
+
+    .range-value {
+      text-align: right;
+      font-weight: 800;
+    }
+
+    .process {
+      background: #e7ddd0;
+    }
+
+    .steps {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .step {
+      min-height: 360px;
+      overflow: hidden;
+      border: 1px solid rgba(23, 21, 20, 0.13);
+      border-radius: 8px;
+      background: #e7ddd0;
+      box-shadow: 0 14px 36px rgba(23, 21, 20, 0.08);
+    }
+
+    .step-media {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #d7c7b6;
+    }
+
+    .step-media img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .step:hover .step-media img {
+      transform: scale(1.035);
+    }
+
+    .step-body {
+      padding: 24px 24px 28px;
+    }
+
+    .step-number {
+      color: var(--wine);
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .step h3 {
+      margin: 0 0 10px;
+      font-size: 23px;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .appointment {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .appointment .section-head p {
+      color: rgba(255, 253, 249, 0.68);
+    }
+
+    .booking {
+      width: min(1320px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(260px, 0.78fr) minmax(520px, 1.22fr);
+      align-items: stretch;
+      gap: clamp(26px, 4vw, 48px);
+      padding: clamp(24px, 4vw, 42px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .contact-card {
+      display: grid;
+      align-content: start;
+      gap: 24px;
+    }
+
+    .contact-card h3 {
+      margin: 0 0 12px;
+      font-size: 28px;
+    }
+
+    .contact-lines {
+      display: grid;
+      gap: 14px;
+      color: rgba(255, 253, 249, 0.74);
+    }
+
+    .contact-map {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      background: #171514;
+    }
+
+    .map-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 18px 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .map-info h3 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .map-info p {
+      margin: 4px 0 0;
+      color: rgba(255, 253, 249, 0.68);
+      font-size: 14px;
+    }
+
+    .map-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+
+    .map-copy {
+      min-height: 36px;
+      padding: 0 12px;
+      color: var(--white);
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .map-copy:hover {
+      border-color: var(--gold);
+      color: #f9ead1;
+    }
+
+    .map-frame {
+      position: relative;
+      min-height: clamp(430px, 42vw, 620px);
+      background: #161413;
+    }
+
+    .map-frame img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      color: rgba(255, 253, 249, 0.76);
+      font-size: 14px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 13px;
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      outline: none;
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    .form-message {
+      display: none;
+      grid-column: 1 / -1;
+      padding: 12px 14px;
+      color: #f9ead1;
+      border: 1px solid rgba(176, 138, 74, 0.4);
+      border-radius: 4px;
+      background: rgba(176, 138, 74, 0.13);
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 28px clamp(18px, 5vw, 64px);
+      color: rgba(255, 253, 249, 0.58);
+      background: #11100f;
+      font-size: 13px;
+    }
+
+    @media (max-width: 940px) {
+      .nav {
+        display: none;
+      }
+
+      .hero {
+        min-height: 760px;
+      }
+
+      .trust-strip,
+      .product-grid,
+      .steps,
+      .customizer-wrap,
+      .booking {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .section-head {
+        display: grid;
+      }
+
+      .quote-panel {
+        position: static;
+      }
+
+      .contact-map {
+        grid-column: 1 / -1;
+      }
+
+      .map-info {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .map-actions {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        min-height: 62px;
+      }
+
+      .hero {
+        min-height: 720px;
+      }
+
+      .hero-inner {
+        padding-bottom: 48px;
+      }
+
+      .trust-strip,
+      .product-grid,
+      .steps,
+      .customizer-wrap,
+      .booking,
+      form {
+        grid-template-columns: 1fr;
+      }
+
+      .trust-item,
+      .step {
+        min-height: auto;
+      }
+
+      .product-card {
+        min-height: 360px;
+      }
+
+      .map-frame {
+        min-height: 300px;
+      }
+
+      .footer {
+        display: grid;
+      }
+    }
+  </style>
+</head>
+<body class="locked">
+  <div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageTitle">
+    <div class="age-panel">
+      <p class="eyebrow">Adults only</p>
+      <h2 id="ageTitle">本页面包含成人定制用品信息</h2>
+      <p>请确认你已年满 18 周岁，并理解所有产品仅面向自愿、知情、守法的成人场景。</p>
+      <div class="age-actions">
+        <button class="btn btn-primary" id="enterSite" type="button">我已年满 18 岁</button>
+        <a class="btn btn-ghost" href="https://www.baidu.com">离开页面</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="夜革工坊首页">
+      <span class="brand-mark">Y</span>
+      <span>夜革工坊</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#products">定制系列</a>
+      <a href="#custom">配置报价</a>
+      <a href="#process">流程</a>
+      <a href="#booking">预约</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">Bespoke restraint atelier</p>
+        <h1>SM道具定制店铺</h1>
+        <p class="hero-copy">为成年用户提供皮革束缚、金属配件、场景收纳与安全配套的定制服务。每件作品按尺寸、材质、释放结构和使用习惯单独制作。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#custom">开始配置</a>
+          <a class="btn btn-ghost" href="#products">浏览系列</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip" aria-label="店铺承诺">
+      <div class="trust-item">
+        <strong>成人限定</strong>
+        <span>仅服务年满 18 周岁的自愿客户。</span>
+      </div>
+      <div class="trust-item">
+        <strong>安全优先</strong>
+        <span>默认加入快拆、边缘打磨与承重说明。</span>
+      </div>
+      <div class="trust-item">
+        <strong>隐私交付</strong>
+        <span>中性包装，订单信息最小化留存。</span>
+      </div>
+      <div class="trust-item">
+        <strong>手工定制</strong>
+        <span>尺寸、颜色、五金与刻字均可配置。</span>
+      </div>
+    </div>
+
+    <section id="products">
+      <div class="section-head">
+        <h2>从触感、重量到释放方式，都按你的边界来做。</h2>
+        <p>页面示例为非露骨产品展示，重点呈现材质、工艺和定制维度。实际方案会在预约沟通后确认。</p>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card">
+          <div class="product-media" data-carousel aria-label="皮革束缚套组产品细节轮播">
+            <div class="product-slide active">
+              <img src="assets/product-leather-edge.png" alt="黑色皮革圆角封边与绒面内衬细节" />
+            </div>
+            <div class="product-slide">
+              <img src="assets/product-leather-hardware.png" alt="皮革套组调节扣与快拆安全环细节" />
+            </div>
+            <div class="product-slide">
+              <img src="assets/product-leather-set.png" alt="皮革手腕脚踝套组与连接带整体展示" />
+            </div>
+            <div class="carousel-dots" aria-hidden="true">
+              <button class="carousel-dot active" type="button"></button>
+              <button class="carousel-dot" type="button"></button>
+              <button class="carousel-dot" type="button"></button>
+            </div>
+          </div>
+          <div class="product-top">
+            <span class="tag">Leather</span>
+            <span>¥680 起</span>
+          </div>
+          <div>
+            <h3>皮革束缚套组</h3>
+            <p>意大利植鞣革或柔软油蜡革，适合手腕、脚踝、颈部与连接带定制。</p>
+            <ul class="spec-list">
+              <li>可选内衬：麂皮、绒面、无内衬</li>
+              <li>默认圆角封边，减少摩擦</li>
+              <li>可加入快拆环与安全扣</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-media" data-carousel aria-label="金属连接系统产品细节轮播">
+            <div class="product-slide active">
+              <img src="assets/product-metal-rings.png" alt="不锈钢D环、转环与连接件倒角细节" />
+            </div>
+            <div class="product-slide">
+              <img src="assets/product-metal-clasp.png" alt="链节与承重扣具安全门结构细节" />
+            </div>
+            <div class="product-slide">
+              <img src="assets/product-metal-tray.png" alt="模块化金属连接件与表面处理样件展示" />
+            </div>
+            <div class="carousel-dots" aria-hidden="true">
+              <button class="carousel-dot active" type="button"></button>
+              <button class="carousel-dot" type="button"></button>
+              <button class="carousel-dot" type="button"></button>
+            </div>
+          </div>
+          <div class="product-top">
+            <span class="tag">Metal</span>
+            <span>¥520 起</span>
+          </div>
+          <div>
+            <h3>金属连接系统</h3>
+            <p>不锈钢五金、转环、D环、链节与固定点，按承重和使用场景匹配。</p>
+            <ul class="spec-list">
+              <li>可选哑光、镜面、黑镀层</li>
+              <li>附带基础承重建议</li>
+              <li>所有接触边缘精细抛光</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-media" data-carousel aria-label="场景收纳与套装产品细节轮播">
+            <div class="product-slide active">
+              <img src="assets/product-scene-case.png" alt="中性旅行收纳箱包角、提手与拉链细节" />
+            </div>
+            <div class="product-slide">
+              <img src="assets/product-scene-interior.png" alt="收纳箱内部分隔、维护配件与软垫内衬细节" />
+            </div>
+            <div class="product-slide">
+              <img src="assets/product-scene-wall.png" alt="墙面展示轨、收纳盒与维护工具场景展示" />
+            </div>
+            <div class="carousel-dots" aria-hidden="true">
+              <button class="carousel-dot active" type="button"></button>
+              <button class="carousel-dot" type="button"></button>
+              <button class="carousel-dot" type="button"></button>
+            </div>
+          </div>
+          <div class="product-top">
+            <span class="tag">Scene</span>
+            <span>¥980 起</span>
+          </div>
+          <div>
+            <h3>场景收纳与套装</h3>
+            <p>面向私密空间、摄影棚或工作室的整套配置，包含收纳、编号与维护卡。</p>
+            <ul class="spec-list">
+              <li>便携箱或墙面展示板</li>
+              <li>材质保养与清洁套件</li>
+              <li>可做低调中性外观</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="customizer" id="custom">
+      <div class="customizer-wrap">
+        <aside class="quote-panel" aria-live="polite">
+          <p class="eyebrow">Live estimate</p>
+          <h2>你的初步定制价</h2>
+          <p>此报价用于沟通起点，最终价格会根据尺寸、结构复杂度和安全配件确认。</p>
+          <div class="price" id="price">¥1,280</div>
+          <div class="note" id="summary">黑色皮革 / 哑光钢 / 标准套组 / 预算 ¥1,200</div>
+          <div class="ai-preview">
+            <div class="ai-preview-frame">
+              <img id="aiPreviewImage" alt="AI生成的定制产品效果图" />
+              <span class="ai-status" id="aiStatus">AI 绘图准备中</span>
+            </div>
+            <div class="ai-preview-body">
+              <div class="ai-preview-title">
+                <span>AI 效果图</span>
+                <button class="ai-generate" id="regenerateImage" type="button">重新生成</button>
+              </div>
+              <p class="ai-prompt" id="aiPrompt"></p>
+            </div>
+          </div>
+        </aside>
+
+        <div class="options">
+          <div class="option-group">
+            <div class="option-title">
+              <span>皮革颜色</span>
+              <small class="note">点击选择</small>
+            </div>
+            <div class="swatches" data-option="color">
+              <button class="swatch active" type="button" data-value="黑色皮革" data-price="0" style="background:#161514" aria-label="黑色皮革"></button>
+              <button class="swatch" type="button" data-value="酒红皮革" data-price="120" style="background:#7d2635" aria-label="酒红皮革"></button>
+              <button class="swatch" type="button" data-value="深棕皮革" data-price="80" style="background:#4a2f22" aria-label="深棕皮革"></button>
+              <button class="swatch" type="button" data-value="象牙白皮革" data-price="160" style="background:#e8ded0" aria-label="象牙白皮革"></button>
+            </div>
+          </div>
+
+          <div class="option-group">
+            <div class="option-title">
+              <span>五金质感</span>
+              <small class="note">影响重量与维护方式</small>
+            </div>
+            <div class="chips" data-option="hardware">
+              <button class="chip active" type="button" data-value="哑光钢" data-price="0">哑光钢</button>
+              <button class="chip" type="button" data-value="镜面钢" data-price="90">镜面钢</button>
+              <button class="chip" type="button" data-value="黑镀层" data-price="180">黑镀层</button>
+              <button class="chip" type="button" data-value="黄铜色" data-price="130">黄铜色</button>
+            </div>
+          </div>
+
+          <div class="option-group">
+            <div class="option-title">
+              <span>套组范围</span>
+              <small class="note">可后续增配</small>
+            </div>
+            <div class="chips" data-option="kit">
+              <button class="chip active" type="button" data-value="标准套组" data-price="0">标准套组</button>
+              <button class="chip" type="button" data-value="扩展套组" data-price="620">扩展套组</button>
+              <button class="chip" type="button" data-value="旅行套装" data-price="420">旅行套装</button>
+              <button class="chip" type="button" data-value="工作室套装" data-price="1180">工作室套装</button>
+            </div>
+          </div>
+
+          <div class="option-group">
+            <div class="option-title">
+              <span>预算偏好</span>
+              <small class="note">用于估算材料等级</small>
+            </div>
+            <div class="slider-row">
+              <input id="budget" type="range" min="800" max="6000" value="1200" step="100" />
+              <span class="range-value" id="budgetValue">¥1,200</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="process" id="process">
+      <div class="section-head">
+        <h2>定制流程清楚一点，边界就更容易被尊重。</h2>
+        <p>我们会把需求、尺寸、安全结构和交付方式逐项确认，避免模糊沟通带来的误差。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <div class="step-media">
+            <img src="assets/process-consultation.png" alt="皮革样本、工艺草图与五金配件摆放在工作台上" loading="lazy" />
+          </div>
+          <div class="step-body">
+            <div class="step-number">01</div>
+            <h3>预约沟通</h3>
+            <p>确认使用场景、审美偏好、边界要求与预算范围。</p>
+          </div>
+        </article>
+        <article class="step">
+          <div class="step-media">
+            <img src="assets/process-measurement.png" alt="量尺、卡尺、皮革带胚与金属配件整齐铺在工作台上" loading="lazy" />
+          </div>
+          <div class="step-body">
+            <div class="step-number">02</div>
+            <h3>尺寸采集</h3>
+            <p>提供测量表，按留量、舒适度和安全释放方式建档。</p>
+          </div>
+        </article>
+        <article class="step">
+          <div class="step-media">
+            <img src="assets/process-prototype.png" alt="深色皮革样品、缝线样本、黄铜扣具和结构草图" loading="lazy" />
+          </div>
+          <div class="step-body">
+            <div class="step-number">03</div>
+            <h3>打样确认</h3>
+            <p>发送材质板、五金样式与结构草图，确认后开工。</p>
+          </div>
+        </article>
+        <article class="step">
+          <div class="step-media">
+            <img src="assets/process-delivery.png" alt="中性包装盒、棉布袋、护理卡和皮革制品摆在木质桌面上" loading="lazy" />
+          </div>
+          <div class="step-body">
+            <div class="step-number">04</div>
+            <h3>隐私交付</h3>
+            <p>中性包装发出，附维护卡、使用提示和售后调整方式。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="appointment" id="booking">
+      <div class="section-head">
+        <h2>预约一次安静、具体、成年人之间的定制沟通。</h2>
+        <p>表单不会真实提交到服务器，适合静态单页演示。你可以后续接入邮箱、微信或后台系统。</p>
+      </div>
+      <div class="booking">
+        <aside class="contact-card">
+          <h3>夜革工坊</h3>
+          <p>工作室接受预约制到店与线上沟通。所有咨询默认保密，拒绝未成年人、非自愿或违法用途。</p>
+          <div class="contact-lines">
+            <span>营业时间：14:00 - 22:00</span>
+            <span>交付周期：7 - 21 个工作日</span>
+            <span>包装：中性外箱，不显示品类</span>
+          </div>
+        </aside>
+
+        <form id="bookingForm">
+          <label>
+            称呼
+            <input required type="text" name="name" placeholder="例如：林先生 / Aki" />
+          </label>
+          <label>
+            联系方式
+            <input required type="text" name="contact" placeholder="微信 / 邮箱 / 电话" />
+          </label>
+          <label>
+            需求类型
+            <select name="type" required>
+              <option value="">请选择</option>
+              <option>皮革束缚套组</option>
+              <option>金属连接系统</option>
+              <option>场景收纳与套装</option>
+              <option>其他定制</option>
+            </select>
+          </label>
+          <label>
+            预算区间
+            <select name="range" required>
+              <option value="">请选择</option>
+              <option>¥800 - ¥1,500</option>
+              <option>¥1,500 - ¥3,000</option>
+              <option>¥3,000 - ¥6,000</option>
+              <option>¥6,000 以上</option>
+            </select>
+          </label>
+          <label class="full">
+            简要说明
+            <textarea name="message" placeholder="可写材质、颜色、尺寸、使用边界、安全结构或交付偏好"></textarea>
+          </label>
+          <div class="form-message" id="formMessage">预约信息已记录在页面中。静态演示版本不会发送数据。</div>
+          <div class="form-actions full">
+            <button class="btn btn-primary" type="submit">提交预约</button>
+            <button class="btn btn-line" type="reset">清空</button>
+          </div>
+        </form>
+
+        <section class="contact-map" aria-labelledby="mapTitle">
+          <div class="map-info">
+            <div>
+              <h3 id="mapTitle">到店位置</h3>
+              <p>上海市宜川路街道陕西北路1620号</p>
+            </div>
+            <div class="map-actions">
+              <button class="map-copy" id="copyAddress" type="button">复制地址</button>
+            </div>
+          </div>
+          <div class="map-frame">
+            <img src="assets/atelier-map.png" alt="夜革工坊位于上海市宜川路街道陕西北路1620号的深色定制风格位置地图" loading="lazy" />
+          </div>
+        </section>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 夜革工坊 Bespoke Atelier</span>
+    <span>成人自愿、知情同意、安全实践、隐私交付</span>
+  </footer>
+
+  <script>
+    const body = document.body;
+    const ageGate = document.getElementById("ageGate");
+    const enterSite = document.getElementById("enterSite");
+    const price = document.getElementById("price");
+    const summary = document.getElementById("summary");
+    const budget = document.getElementById("budget");
+    const budgetValue = document.getElementById("budgetValue");
+    const aiPreviewImage = document.getElementById("aiPreviewImage");
+    const aiPrompt = document.getElementById("aiPrompt");
+    const aiStatus = document.getElementById("aiStatus");
+    const regenerateImage = document.getElementById("regenerateImage");
+    const bookingForm = document.getElementById("bookingForm");
+    const formMessage = document.getElementById("formMessage");
+    const copyAddress = document.getElementById("copyAddress");
+    const productCarousels = document.querySelectorAll("[data-carousel]");
+    const studioAddress = "上海市宜川路街道陕西北路1620号";
+
+    const state = {
+      color: { value: "黑色皮革", price: 0 },
+      hardware: { value: "哑光钢", price: 0 },
+      kit: { value: "标准套组", price: 0 },
+      budget: 1200
+    };
+
+    const formatMoney = (value) => `¥${Number(value).toLocaleString("zh-CN")}`;
+
+    const colorStyles = {
+      黑色皮革: { base: "#151313", edge: "#3d3834", stitch: "#c9b68e", label: "黑色全粒面皮革" },
+      酒红皮革: { base: "#712636", edge: "#a14255", stitch: "#f0c7b2", label: "酒红植鞣皮革" },
+      深棕皮革: { base: "#4a2f22", edge: "#7c5237", stitch: "#e0b980", label: "深棕油蜡皮革" },
+      象牙白皮革: { base: "#e8ded0", edge: "#c8b8a2", stitch: "#8c735d", label: "象牙白细纹皮革" }
+    };
+
+    const hardwareStyles = {
+      哑光钢: { fill: "#aeb5b8", stroke: "#667177", shine: "#eff3f2", label: "哑光不锈钢" },
+      镜面钢: { fill: "#d9dee0", stroke: "#858d92", shine: "#ffffff", label: "镜面抛光钢" },
+      黑镀层: { fill: "#2a2b2d", stroke: "#0f1011", shine: "#72777a", label: "黑色PVD镀层" },
+      黄铜色: { fill: "#c79a45", stroke: "#765321", shine: "#ffe1a0", label: "拉丝黄铜色五金" }
+    };
+
+    const kitDetails = {
+      标准套组: "仅展示同一款可调节皮革手环和基础D环",
+      扩展套组: "在原手环基础上增加同色连接短带和备用扣件",
+      旅行套装: "在原手环基础上增加便携硬盒、束带和护理小瓶",
+      工作室套装: "在原手环基础上增加展示底板、编号吊牌、连接短带和护理套件"
+    };
+
+    let imageRequestId = 0;
+
+    const buildAiPrompt = () => {
+      const premiumLevel = state.budget >= 4200 ? "顶级定制" : state.budget >= 2400 ? "高阶定制" : "中高端定制";
+      const color = colorStyles[state.color.value] || colorStyles["黑色皮革"];
+      const hardware = hardwareStyles[state.hardware.value] || hardwareStyles["哑光钢"];
+      return `${premiumLevel}产品静物摄影，同一款可调节皮革手环道具作为主体，固定相同角度和构图，只改变配置选项：主体为${color.label}，扣环、铆钉和调节针扣为${hardware.label}，${kitDetails[state.kit.value]}。画面必须真实清晰，能一眼看出皮革颜色和五金质感变化，强调细密皮革纹理、整齐走线、圆润边油、精抛五金倒角，高级定制礼盒质感，柔和侧光，深色工作室背景。`;
+    };
+
+    const previewAssets = {
+      default: "assets/quote-cuff-black-matte.png",
+      standard: {
+        黑色皮革: {
+          哑光钢: "assets/quote-cuff-black-matte.png",
+          镜面钢: "assets/quote-cuff-black-mirror.png",
+          黑镀层: "assets/quote-cuff-black-coated.png",
+          黄铜色: "assets/quote-cuff-black-brass.png"
+        },
+        酒红皮革: {
+          哑光钢: "assets/quote-cuff-burgundy-matte.png",
+          镜面钢: "assets/quote-cuff-burgundy-mirror.png",
+          黑镀层: "assets/quote-cuff-burgundy-coated.png",
+          黄铜色: "assets/quote-cuff-burgundy-brass.png"
+        },
+        深棕皮革: {
+          哑光钢: "assets/quote-cuff-brown-matte.png",
+          镜面钢: "assets/quote-cuff-brown-mirror.png",
+          黑镀层: "assets/quote-cuff-brown-coated.png",
+          黄铜色: "assets/quote-cuff-brown-brass.png"
+        },
+        象牙白皮革: {
+          哑光钢: "assets/quote-cuff-ivory-matte.png",
+          镜面钢: "assets/quote-cuff-ivory-mirror.png",
+          黑镀层: "assets/quote-cuff-ivory-coated.png",
+          黄铜色: "assets/quote-cuff-ivory-brass.png"
+        }
+      },
+      kit: {
+        标准套组: "",
+        扩展套组: "assets/quote-cuff-expanded-kit.png",
+        旅行套装: "assets/quote-cuff-travel-kit.png",
+        工作室套装: "assets/quote-cuff-studio-kit.png"
+      }
+    };
+
+    const selectPreviewAsset = () => {
+      if (state.kit.value !== "标准套组" && previewAssets.kit[state.kit.value]) {
+        return {
+          src: previewAssets.kit[state.kit.value],
+          label: `${state.kit.value}增项实物图`
+        };
+      }
+
+      const exact = previewAssets.standard[state.color.value]?.[state.hardware.value];
+
+      return {
+        src: exact || previewAssets.default,
+        label: "同款实物配置图"
+      };
+    };
+
+    const createFallbackPreview = (prompt) => {
+      const color = colorStyles[state.color.value] || colorStyles["黑色皮革"];
+      const hardware = hardwareStyles[state.hardware.value] || hardwareStyles["哑光钢"];
+      const showExtraStrap = state.kit.value === "扩展套组" || state.kit.value === "旅行套装" || state.kit.value === "工作室套装";
+      const showTravelCase = state.kit.value === "旅行套装" || state.kit.value === "工作室套装";
+      const showStudioBoard = state.kit.value === "工作室套装";
+      const showCareKit = state.kit.value === "旅行套装" || state.kit.value === "工作室套装";
+      const extraStrap = showExtraStrap ? `
+        <g transform="translate(585 374) rotate(-10)">
+          <rect x="0" y="0" width="250" height="42" rx="21" fill="url(#leather)" stroke="${color.edge}" stroke-width="3"/>
+          <path d="M26 21h178" stroke="${color.stitch}" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 13"/>
+          <circle cx="218" cy="21" r="18" fill="none" stroke="url(#metal)" stroke-width="7"/>
+          <text x="22" y="72" fill="#d8c5a7" font-family="Microsoft YaHei, Arial" font-size="16">增项：同色连接短带</text>
+        </g>
+      ` : "";
+      const travelCase = showTravelCase ? `
+        <g transform="translate(112 380)">
+          <rect x="0" y="0" width="245" height="132" rx="18" fill="#312b26" stroke="#b08a4a" stroke-opacity="0.48" stroke-width="3"/>
+          <rect x="18" y="20" width="209" height="92" rx="12" fill="#1a1715" stroke="#6f5d49" stroke-opacity="0.55"/>
+          <path d="M42 66h158" stroke="#b08a4a" stroke-opacity="0.5" stroke-width="2"/>
+          <text x="38" y="151" fill="#d8c5a7" font-family="Microsoft YaHei, Arial" font-size="16">增项：便携硬盒</text>
+        </g>
+      ` : "";
+      const studioBoard = showStudioBoard ? `
+        <g transform="translate(652 118)">
+          <rect x="0" y="0" width="184" height="178" rx="14" fill="#2a2520" stroke="#9d8155" stroke-opacity="0.68" stroke-width="3"/>
+          <circle cx="44" cy="48" r="12" fill="url(#metal)" stroke="${hardware.stroke}" stroke-width="3"/>
+          <circle cx="136" cy="48" r="12" fill="url(#metal)" stroke="${hardware.stroke}" stroke-width="3"/>
+          <rect x="31" y="88" width="122" height="18" rx="9" fill="url(#leather)" stroke="${color.edge}" stroke-width="2"/>
+          <rect x="48" y="122" width="88" height="32" rx="5" fill="#171411" stroke="#b08a4a" stroke-opacity="0.4"/>
+          <text x="28" y="205" fill="#d8c5a7" font-family="Microsoft YaHei, Arial" font-size="16">增项：展示底板</text>
+        </g>
+      ` : "";
+      const careKit = showCareKit ? `
+        <g transform="translate(410 504)">
+          <rect x="0" y="20" width="112" height="44" rx="8" fill="#26221e" stroke="#b08a4a" stroke-opacity="0.45"/>
+          <rect x="136" y="0" width="34" height="76" rx="10" fill="#d8c8af" stroke="#8c735d" stroke-width="2"/>
+          <rect x="142" y="-13" width="22" height="18" rx="5" fill="url(#metal)" stroke="${hardware.stroke}"/>
+          <text x="0" y="102" fill="#d8c5a7" font-family="Microsoft YaHei, Arial" font-size="16">增项：护理套件</text>
+        </g>
+      ` : "";
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720">
+          <defs>
+            <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#181412"/>
+              <stop offset="0.55" stop-color="#312722"/>
+              <stop offset="1" stop-color="#0f0e0d"/>
+            </linearGradient>
+            <linearGradient id="leather" x1="0" x2="1">
+              <stop offset="0" stop-color="${color.edge}"/>
+              <stop offset="0.28" stop-color="${color.base}"/>
+              <stop offset="0.58" stop-color="${color.edge}"/>
+              <stop offset="1" stop-color="${color.edge}"/>
+            </linearGradient>
+            <linearGradient id="leatherSide" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="${color.edge}"/>
+              <stop offset="1" stop-color="${color.base}"/>
+            </linearGradient>
+            <linearGradient id="metal" x1="0" x2="1">
+              <stop offset="0" stop-color="${hardware.stroke}"/>
+              <stop offset="0.48" stop-color="${hardware.shine}"/>
+              <stop offset="1" stop-color="${hardware.fill}"/>
+            </linearGradient>
+            <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="24" stdDeviation="24" flood-color="#000" flood-opacity="0.42"/>
+            </filter>
+            <pattern id="grain" width="18" height="18" patternUnits="userSpaceOnUse">
+              <path d="M2 6c5-4 9 4 14 0M0 15c6-5 11 3 18-2" fill="none" stroke="#fff" stroke-opacity="0.06" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="960" height="720" fill="url(#bg)"/>
+          <ellipse cx="480" cy="604" rx="392" ry="54" fill="#050505" opacity="0.36"/>
+          <rect x="86" y="84" width="788" height="512" rx="22" fill="#221d19" stroke="#6f5d49" stroke-opacity="0.36" filter="url(#shadow)"/>
+          <rect x="120" y="118" width="720" height="444" rx="16" fill="#151311" stroke="#b08a4a" stroke-opacity="0.18"/>
+
+          ${studioBoard}
+          ${travelCase}
+          ${extraStrap}
+          ${careKit}
+
+          <g transform="translate(188 186)">
+            <ellipse cx="258" cy="166" rx="240" ry="120" fill="#050505" opacity="0.28"/>
+            <path d="M90 170c18-104 118-166 244-142 110 21 182 86 170 168-11 78-92 129-207 126-127-4-222-56-207-152z" fill="#0e0d0c" opacity="0.7"/>
+            <path d="M112 174c14-82 98-135 211-116 104 18 170 76 158 139-12 65-92 102-196 96-110-7-184-51-173-119z" fill="url(#leatherSide)" stroke="${color.edge}" stroke-width="5"/>
+            <path d="M146 177c13-55 76-87 162-75 78 11 130 48 123 88-8 43-71 66-151 60-86-6-143-34-134-73z" fill="#171411" stroke="#070606" stroke-width="4"/>
+            <path d="M102 170c15-88 105-145 226-124 111 19 181 81 169 151" fill="none" stroke="url(#leather)" stroke-width="58" stroke-linecap="round"/>
+            <path d="M118 168c14-72 90-119 194-102 94 15 154 67 146 126" fill="none" stroke="url(#grain)" stroke-width="41" stroke-linecap="round" opacity="0.9"/>
+            <path d="M132 166c12-63 79-101 173-88 83 12 137 55 132 106" fill="none" stroke="${color.stitch}" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 15"/>
+            <path d="M145 207c32 27 85 42 145 45 69 3 125-13 151-45" fill="none" stroke="${color.stitch}" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 15"/>
+            <circle cx="452" cy="195" r="36" fill="none" stroke="url(#metal)" stroke-width="15"/>
+            <circle cx="79" cy="172" r="29" fill="none" stroke="url(#metal)" stroke-width="13"/>
+            <g transform="translate(390 86) rotate(12)">
+              <rect x="0" y="0" width="94" height="70" rx="15" fill="url(#metal)" stroke="${hardware.stroke}" stroke-width="4"/>
+              <rect x="19" y="15" width="56" height="40" rx="8" fill="#171411" stroke="${hardware.shine}" stroke-opacity="0.42" stroke-width="3"/>
+              <path d="M84 35h52" stroke="url(#metal)" stroke-width="16" stroke-linecap="round"/>
+            </g>
+            <g>
+              <circle cx="166" cy="114" r="10" fill="url(#metal)" stroke="${hardware.stroke}" stroke-width="2"/>
+              <circle cx="224" cy="92" r="10" fill="url(#metal)" stroke="${hardware.stroke}" stroke-width="2"/>
+              <circle cx="286" cy="91" r="10" fill="url(#metal)" stroke="${hardware.stroke}" stroke-width="2"/>
+              <circle cx="350" cy="113" r="10" fill="url(#metal)" stroke="${hardware.stroke}" stroke-width="2"/>
+            </g>
+          </g>
+
+          <g transform="translate(150 617)">
+            <rect x="0" y="-31" width="660" height="44" rx="8" fill="#0f0e0d" stroke="#b08a4a" stroke-opacity="0.25"/>
+            <text x="22" y="-4" fill="#f4efe7" font-family="Microsoft YaHei, Arial" font-size="20" font-weight="700">同一款皮革手环道具</text>
+            <text x="250" y="-5" fill="#d8c5a7" font-family="Microsoft YaHei, Arial" font-size="17">${state.color.value} / ${state.hardware.value} / ${state.kit.value}</text>
+          </g>
+          <text x="150" y="676" fill="#8e8174" font-family="Microsoft YaHei, Arial" font-size="15">${prompt.slice(0, 58)}...</text>
+        </svg>
+      `;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    };
+
+    const requestAiImage = async (prompt) => {
+      if (!window.AI_IMAGE_ENDPOINT) return selectPreviewAsset().src;
+
+      const response = await fetch(window.AI_IMAGE_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          prompt,
+          size: "1024x768",
+          quality: "high",
+          style: "premium product photography"
+        })
+      });
+
+      if (!response.ok) throw new Error("AI image endpoint failed");
+      const result = await response.json();
+      return result.imageUrl || result.url || `data:image/png;base64,${result.b64_json}`;
+    };
+
+    const updateAiPreview = async () => {
+      const currentRequest = ++imageRequestId;
+      const prompt = buildAiPrompt();
+      const selectedAsset = selectPreviewAsset();
+      aiPrompt.textContent = prompt;
+      aiStatus.textContent = window.AI_IMAGE_ENDPOINT ? "AI 绘图生成中" : selectedAsset.label;
+      regenerateImage.disabled = true;
+
+      try {
+        const imageUrl = await requestAiImage(prompt);
+        if (currentRequest !== imageRequestId) return;
+        aiPreviewImage.src = imageUrl;
+        aiStatus.textContent = window.AI_IMAGE_ENDPOINT ? "AI 效果图已生成" : selectedAsset.label;
+      } catch (error) {
+        if (currentRequest !== imageRequestId) return;
+        aiPreviewImage.src = selectedAsset.src;
+        aiStatus.textContent = "接口暂不可用，已切换实物配置图";
+      } finally {
+        if (currentRequest === imageRequestId) regenerateImage.disabled = false;
+      }
+    };
+
+    const updateQuote = () => {
+      const base = 1280;
+      const budgetFactor = Math.max(0, Math.round((state.budget - 1200) * 0.16));
+      const total = base + state.color.price + state.hardware.price + state.kit.price + budgetFactor;
+      price.textContent = formatMoney(total);
+      budgetValue.textContent = formatMoney(state.budget);
+      summary.textContent = `${state.color.value} / ${state.hardware.value} / ${state.kit.value} / 预算 ${formatMoney(state.budget)}`;
+      updateAiPreview();
+    };
+
+    productCarousels.forEach((carousel) => {
+      const slides = Array.from(carousel.querySelectorAll(".product-slide"));
+      const dots = Array.from(carousel.querySelectorAll(".carousel-dot"));
+      let current = 0;
+      let timer;
+
+      const showSlide = (index) => {
+        current = (index + slides.length) % slides.length;
+        slides.forEach((slide, slideIndex) => {
+          slide.classList.toggle("active", slideIndex === current);
+        });
+        dots.forEach((dot, dotIndex) => {
+          dot.classList.toggle("active", dotIndex === current);
+        });
+      };
+
+      const start = () => {
+        timer = window.setInterval(() => showSlide(current + 1), 3600);
+      };
+
+      const restart = () => {
+        window.clearInterval(timer);
+        start();
+      };
+
+      dots.forEach((dot, index) => {
+        dot.addEventListener("click", () => {
+          showSlide(index);
+          restart();
+        });
+      });
+
+      carousel.addEventListener("mouseenter", () => window.clearInterval(timer));
+      carousel.addEventListener("mouseleave", start);
+      start();
+    });
+
+    enterSite.addEventListener("click", () => {
+      ageGate.classList.add("hidden");
+      body.classList.remove("locked");
+      localStorage.setItem("atelierAgeConfirmed", "true");
+    });
+
+    if (localStorage.getItem("atelierAgeConfirmed") === "true") {
+      ageGate.classList.add("hidden");
+      body.classList.remove("locked");
+    }
+
+    document.querySelectorAll("[data-option]").forEach((group) => {
+      group.addEventListener("click", (event) => {
+        const button = event.target.closest("button");
+        if (!button) return;
+
+        group.querySelectorAll("button").forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+
+        state[group.dataset.option] = {
+          value: button.dataset.value,
+          price: Number(button.dataset.price)
+        };
+
+        updateQuote();
+      });
+    });
+
+    budget.addEventListener("input", () => {
+      state.budget = Number(budget.value);
+      updateQuote();
+    });
+
+    regenerateImage.addEventListener("click", updateAiPreview);
+
+    bookingForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      formMessage.style.display = "block";
+      bookingForm.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    bookingForm.addEventListener("reset", () => {
+      formMessage.style.display = "none";
+    });
+
+    copyAddress.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(studioAddress);
+        copyAddress.textContent = "已复制";
+      } catch (error) {
+        copyAddress.textContent = studioAddress;
+      }
+
+      window.setTimeout(() => {
+        copyAddress.textContent = "复制地址";
+      }, 1800);
+    });
+
+    updateQuote();
+  </script>
+</body>
+</html>
